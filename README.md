@@ -1,6 +1,5 @@
 # Multimodal RAG System (Offline Prototype)
-
-Hackathon-ready prototype for **Smart India Hackathon 2025 ñ Problem Statement 25231**. The system ingests PDFs, DOC/DOCX, images, and audio files, stores unified CLIP embeddings in FAISS, and serves grounded answers with citations while running fully offline after the first model download.
+The system ingests PDFs, DOC/DOCX, images, and audio files, stores unified CLIP embeddings in FAISS, and serves grounded answers with citations while running fully offline after the first model download.
 
 ## Key Capabilities
 - **Unified knowledge base** - drag & drop documents, screenshots, and recordings into a single store.
@@ -14,17 +13,17 @@ Hackathon-ready prototype for **Smart India Hackathon 2025 ñ Problem Statement 2
 ```
 multimodal-rag-system/
 +- app/                         # Next.js App Router entrypoints
-¶  +- api/rag/ingest/route.ts   # Upload ? Python pipeline bridge
-¶  +- api/rag/query/route.ts    # Query ? Python pipeline bridge
+¬¶  +- api/rag/ingest/route.ts   # Upload ? Python pipeline bridge
+¬¶  +- api/rag/query/route.ts    # Query ? Python pipeline bridge
 +- components/                  # UI building blocks (chat, sidebar, results)
 +- scripts/                     # Python ML pipeline & server
-¶  +- enhanced_rag_pipeline.py  # Main pipeline (ingest, query, save)
-¶  +- document_processor.py     # PDF/DOC/TXT extraction + chunking
-¶  +- image_processor.py        # CLIP image embeddings
-¶  +- audio_processor.py        # Whisper transcription
-¶  +- vector_database.py        # FAISS cosine index + metadata store
-¶  +- run_rag_server.py         # Lightweight HTTP bridge (port 8000)
-¶  +- setup_rag_system.py       # Creates .data workspace & config
+¬¶  +- enhanced_rag_pipeline.py  # Main pipeline (ingest, query, save)
+¬¶  +- document_processor.py     # PDF/DOC/TXT extraction + chunking
+¬¶  +- image_processor.py        # CLIP image embeddings
+¬¶  +- audio_processor.py        # Whisper transcription
+¬¶  +- vector_database.py        # FAISS cosine index + metadata store
+¬¶  +- run_rag_server.py         # Lightweight HTTP bridge (port 8000)
+¬¶  +- setup_rag_system.py       # Creates .data workspace & config
 +- .data/                       # Local storage (created at runtime)
 +- package.json                 # Next.js dependencies
 +- requirements.txt             # Python dependencies
@@ -71,15 +70,15 @@ multimodal-rag-system/
 > Optional: set `RAG_SERVER_URL` in `.env.local` if the Python server runs on a different host/port.
 
 ## Usage Flow
-1. **Ingest files** ñ drag & drop PDFs, DOC/DOCX, images, or audio (MP3/WAV/M4A/OGG).
-2. **Indexing** ñ files are saved to `.data/uploads`, processed by the Python server, and embedded into FAISS.
-3. **Ask questions** ñ use the chat box to issue natural language queries.
-4. **Review evidence** ñ answers include the stitched reasoning plus source cards (page, timestamp, chunk id, file path).
+1. **Ingest files** ‚Äì drag & drop PDFs, DOC/DOCX, images, or audio (MP3/WAV/M4A/OGG).
+2. **Indexing** ‚Äì files are saved to `.data/uploads`, processed by the Python server, and embedded into FAISS.
+3. **Ask questions** ‚Äì use the chat box to issue natural language queries.
+4. **Review evidence** ‚Äì answers include the stitched reasoning plus source cards (page, timestamp, chunk id, file path).
 
 ## Retrieval Strategies
-- **Similarity** ñ top-k cosine matches.
-- **MMR** ñ diversity filter across different files/pages.
-- **Multi-query** ñ auto-expands the question with simple paraphrases for wider recall.
+- **Similarity** ‚Äì top-k cosine matches.
+- **MMR** ‚Äì diversity filter across different files/pages.
+- **Multi-query** ‚Äì auto-expands the question with simple paraphrases for wider recall.
 
 ## Optional: Enable Local LLM
 1. Download a compatible GGUF model (e.g., `mistral-7b-instruct.gguf`) and place it on disk.
@@ -98,14 +97,14 @@ With no `model_path` configured the pipeline falls back to extractive summaries,
 
 ## Offline Behaviour
 - All models (CLIP + Whisper) are cached in standard SentenceTransformers/Whisper cache folders.
-- FAISS index + metadata persist locally in `.data/index` ñ restart-safe.
+- FAISS index + metadata persist locally in `.data/index` ‚Äì restart-safe.
 - Once caches exist, both Python and Next.js runtimes work without internet access.
 
 ## Troubleshooting
 | Issue | Fix |
 | --- | --- |
 | `whisper` import errors | Ensure `ffmpeg` is installed and available on PATH. |
-| Python server reports ìNo text extractedî | Verify the document contains selectable text; scanned PDFs need OCR. |
+| Python server reports ‚ÄúNo text extracted‚Äù | Verify the document contains selectable text; scanned PDFs need OCR. |
 | Query returns empty results | Confirm files were indexed (sidebar shows `Indexed`). Increase `k` or enable multi-query. |
 | Cross-origin errors | Keep the Python server on `localhost` or update `RAG_SERVER_URL` accordingly. |
 
@@ -115,4 +114,4 @@ With no `model_path` configured the pipeline falls back to extractive summaries,
 - Implement hybrid sparse + dense retrieval with BM25.
 - Stream responses and partial citations back to the UI.
 
-Built as an offline-first reference implementation for Smart India Hackathon 2025. MIT licensed ñ remix freely for your team.
+Built as an offline-first reference implementation for Smart India Hackathon 2025. MIT licensed ‚Äì remix freely for your team.
