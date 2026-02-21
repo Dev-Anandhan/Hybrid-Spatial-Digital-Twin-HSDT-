@@ -1,0 +1,99 @@
+version: "3.9"
+
+services:
+  # === Core Services ===
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  # === Main App (RAG + Mistral) ===
+  main-app:
+    build: .
+    command: uvicorn src.main:app --host 0.0.0.0 --port 8080
+    ports:
+      - "8080:8080"
+    env_file: .env
+    depends_on:
+      - redis
+      - qdrant
+
+  # === Agents ===
+  admin-agent:
+    build: .
+    command: uvicorn src.agents.admin.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    env_file: .env
+    depends_on:
+      - redis
+      - qdrant
+      - ticket-service
+      - email-service
+      - slack-service
+
+  tech-agent:
+    build: .
+    command: uvicorn src.agents.tech.main:app --host 0.0.0.0 --port 8001
+    ports:
+      - "8001:8001"
+    env_file: .env
+    depends_on:
+      - redis
+      - qdrant
+      - code-service
+      - test-service
+      - deploy-service
+
+  # === MCP-Style Tool Services ===
+  ticket-service:
+    build: .
+    command: uvicorn src.tools.ticket_service:app --host 0.0.0.0 --port 8002
+    ports:
+      - "8002:8002"
+    env_file: .env
+
+  code-service:
+    build: .
+    command: uvicorn src.tools.code_service:app --host 0.0.0.0 --port 8003
+    ports:
+      - "8003:8003"
+    env_file: .env
+
+  test-service:
+    build: .
+    command: uvicorn src.tools.test_service:app --host 0.0.0.0 --port 8004
+    ports:
+      - "8004:8004"
+    env_file: .env
+
+  deploy-service:
+    build: .
+    command: uvicorn src.tools.deploy_service:app --host 0.0.0.0 --port 8005
+    ports:
+      - "8005:8005"
+    env_file: .env
+
+  email-service:
+    build: .
+    command: uvicorn src.tools.email_service:app --host 0.0.0.0 --port 8006
+    ports:
+      - "8006:8006"
+    env_file: .env
+
+  slack-service:
+    build: .
+    command: uvicorn src.tools.slack_service:app --host 0.0.0.0 --port 8007
+    ports:
+      - "8007:8007"
+    env_file: .env
+
+volumes:
+  qdrant_data:
